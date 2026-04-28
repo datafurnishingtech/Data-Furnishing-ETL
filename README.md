@@ -81,38 +81,54 @@ Public Web Sources
 
 ---
 
-## 📁 Repository Structure
-
+ 
+## Project Structure
+ 
 ```
 Data-Furnishing-ETL/
 │
-├── crawlers/               # Scrapy spiders + Playwright scrapers
-│   ├── static/             # BeautifulSoup-based scrapers
-│   └── dynamic/            # Playwright-based scrapers for JS-heavy sites
-│
-├── extractors/             # Field extraction logic per site/category
-│
-├── transforms/             # Normalization, deduplication, tagging
+├── config/
+│   └── settings.py          # All config loaded from .env
 │
 ├── db/
-│   ├── schema.sql          # PostgreSQL schema definition
-│   ├── migrations/         # Schema version history
-│   └── models.py           # SQLAlchemy models
+│   ├── schema.sql            # Full PostgreSQL schema (run once)
+│   ├── connection.py         # Thread-safe connection pool
+│   ├── models.py             # SourceRegistry, Products, RunLog queries
+│   └── migrations/           # Incremental schema changes
 │
-├── pipeline/               # Orchestration: run full ETL end-to-end
+├── crawlers/
+│   ├── base.py               # Abstract BaseCrawler
+│   ├── static/               # BeautifulSoup scrapers (static pages)
+│   └── dynamic/
+│       ├── base_dynamic.py   # Playwright base crawler
+│       └── tradeline_supply.py
 │
-├── refresh/                # Scheduled re-crawl and delta update logic
+├── extractors/
+│   ├── base.py               # Abstract BaseExtractor
+│   └── au_tradelines/
+│       └── tradeline_supply_extractor.py
 │
-├── config/
-│   └── settings.py         # DB credentials, API keys, scrape settings
+├── transforms/
+│   ├── normalizer.py         # Field normalization (bureaus, pricing, lane)
+│   ├── deduplicator.py       # In-batch + cross-source fuzzy dedup
+│   └── tagger.py             # Category / bureau / lane inference
 │
-├── tests/                  # Unit + integration tests
+├── pipeline/
+│   └── runner.py             # Full ETL orchestration + CLI
 │
-├── requirements.txt
+├── refresh/
+│   └── scheduler.py          # APScheduler cron daemon
+│
+├── tests/
+│   ├── test_extractors.py
+│   └── test_transforms.py
+│
 ├── .env.example
+├── requirements.txt
+├── Makefile
 └── README.md
 ```
-
+ 
 ---
 
 ## 🗄️ Database Schema (Overview)

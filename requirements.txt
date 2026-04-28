@@ -1,0 +1,29 @@
+# ── Web scraping ──────────────────────────────────────────
+playwright==1.44.0
+scrapy==2.11.2
+httpx==0.27.0
+beautifulsoup4==4.12.3
+lxml==5.2.2
+
+# ── Data ──────────────────────────────────────────────────
+pandas==2.2.2
+
+# ── Database ──────────────────────────────────────────────
+psycopg2-binary==2.9.9
+SQLAlchemy==2.0.30
+
+# ── Scheduling ────────────────────────────────────────────
+APScheduler==3.10.4
+
+# ── AI assist (optional) ──────────────────────────────────
+anthropic==0.28.0
+
+# ── Fuzzy matching / dedup ────────────────────────────────
+rapidfuzz==3.9.3
+
+# ── Utilities ─────────────────────────────────────────────
+python-dotenv==1.0.1
+tenacity==8.3.0          # retry logic
+rich==13.7.1             # pretty CLI output
+click==8.1.7             # CLI interface
+pydantic==2.7.1          # data validation
